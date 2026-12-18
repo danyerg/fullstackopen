@@ -117,6 +117,18 @@ const App=()=>{
         })
         setTimeout(()=>{actualizar_noti(null)},5000)
     
+      }).catch(error=>{
+        
+        //manda una notificacion visual con el tipo de error
+        actualizar_noti({
+          texto:error.response.data.error,
+          tipo:"error"
+        })
+
+        //quita la notifiacion la convierte en null en 5seg 
+        setTimeout(()=>{actualizar_noti(null)},5000)
+
+
       })
     }
 

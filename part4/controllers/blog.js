@@ -48,8 +48,10 @@ blogs_router.post('/',middleware.user_extractor,async(req,res,next)=>{
     //guarda el usario con la id de lso blogs
     usuario.blogs=usuario.blogs.concat(resultado._id)
     await usuario.save()
+        
+    const resultado_populado=await resultado.populate('user', {user_name: 1, name: 1})
 
-    res.status(201).json(resultado)
+    res.status(201).json(resultado_populado)
     
 }catch(error){next(error)}
 
@@ -89,7 +91,8 @@ blogs_router.put('/:id',async(req,res,next)=>{
         const blog_actualizado=await blog
         .findByIdAndUpdate(req.params.id,
             {titulo:body.titulo,author:body.author,url:body.url,likes:body.likes},
-            {new:true})
+            {new:true}).populate('user',{user_name:1,name:1})
+            
 
         res.json(blog_actualizado)
 

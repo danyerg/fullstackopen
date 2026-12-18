@@ -44,6 +44,11 @@ app.use('/api/blogs',blogs_router)
 app.use('/api/users',user_router)
 app.use('/api/login',login_router)
 
+//para asegurar que exista si estamos en test (por segurideishon)
+if(process.env.NODE_ENV==="test"){
+    const testing_router=require('./controllers/testing')
+    app.use('/api/testing',testing_router)}
+
 //si la ruta no existe manda info del error (404)
 app.use(middleware.Endpoints_desconocido)
 

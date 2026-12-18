@@ -1,7 +1,8 @@
-POST http://localhost:3003/api/login
+POST http://localhost:3003/api/users
 Content-Type: application/json
 
 {
     "user_name": "deep_login",
-    "password": "salainen"
+    "name": "Deep Test",
+    "password_hash": "salainen"
 }
